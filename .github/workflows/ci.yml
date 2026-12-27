@@ -12,6 +12,12 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
+    - name: No local paths in committed files
+      shell: bash
+      run: |
+        if git grep -n '/[U]sers/' -- ':!*.lock'; then
+          echo "Local paths found: write them relative to the repo root."; exit 1
+        fi
     - name: Set up Python 3.11
       uses: actions/setup-python@v4
       with:
